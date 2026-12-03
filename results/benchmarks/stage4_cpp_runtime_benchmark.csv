@@ -1,0 +1,4 @@
+workload,pytorch_ms,cpp_serial_ms,cpp_multi_ms,speedup_vs_pytorch,speedup_multi_vs_serial
+all_fp16,0.259226,0.260393,0.229007,1.1320,1.1371
+mixed,3.216107,0.375173,0.315525,10.1929,1.1890
+all_int8,2.953216,0.200192,0.171387,17.2313,1.1681

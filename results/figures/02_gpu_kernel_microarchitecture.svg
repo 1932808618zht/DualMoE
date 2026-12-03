@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="2100" height="900" viewBox="0 0 2100 900" version="1.1" font-family="Times New Roman, Tinos, Liberation Serif, serif" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <title>Kernel 2 and Kernel 3 GPU Microarchitecture</title>
+  <desc>Editable vector reconstruction of the companion GPU microarchitecture figure. All performance values and code labels are reproduced from the supplied specification.</desc>
+  <defs>
+    <marker id="arrow-text" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222222" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C5E8A" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2A7B72" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B87333" />
+    </marker>
+    <marker id="arrow-plum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6B4E84" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="2100" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+  <g id="panel-a" inkscape:label="(a) Kernel 2">
+    <rect x="14" y="22" width="1026" height="861" rx="13" fill="#F9FAFB" stroke="#DCE2EA" stroke-width="0.75" />
+    <text x="34" y="62" font-size="31" font-weight="700" fill="#222222" text-anchor="start">(a) Kernel 2: Single-Pass Register-Cached Quant + Permute</text>
+    <g id="global-dram" inkscape:label="Global DRAM">
+      <rect x="34" y="87" width="986" height="127" rx="11" fill="#EDF3F8" stroke="#2C5E8A" stroke-width="0.75" />
+      <text x="171" y="158" font-size="34" font-weight="700" fill="#222222" text-anchor="middle">Global DRAM</text>
+      <line x1="311" y1="110" x2="311" y2="190" stroke="#2C5E8A" stroke-width="0.8" stroke-linecap="round" />
+      <text x="433" y="137" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">X [N, H]</text>
+      <text x="433" y="174" font-size="25" font-weight="400" fill="#222222" text-anchor="middle">1x Read Only</text>
+      <g>
+        <rect x="569.0" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+        <rect x="611.4444444444445" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="653.8888888888889" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="696.3333333333334" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="738.7777777777778" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+        <rect x="781.2222222222222" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="823.6666666666666" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="866.1111111111111" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+        <rect x="908.5555555555555" y="124.0" width="42.44444444444444" height="39.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+        <rect x="569" y="124" width="382" height="39" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+        <line x1="611.4444444444445" y1="124" x2="611.4444444444445" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="653.8888888888889" y1="124" x2="653.8888888888889" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="696.3333333333334" y1="124" x2="696.3333333333334" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="738.7777777777778" y1="124" x2="738.7777777777778" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="781.2222222222222" y1="124" x2="781.2222222222222" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="823.6666666666666" y1="124" x2="823.6666666666666" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="866.1111111111111" y1="124" x2="866.1111111111111" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        <line x1="908.5555555555555" y1="124" x2="908.5555555555555" y2="163" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+      </g>
+      <text x="975" y="157" font-size="30" font-weight="700" fill="#2C5E8A" text-anchor="middle">…</text>
+    </g>
+    <path d="M 527 214 L 527 279" stroke="#2C5E8A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+    <text x="549" y="252" font-size="26" font-weight="700" fill="#2C5E8A" text-anchor="start">LDG.E.128 (float4)</text>
+    <g id="kernel2-sm" inkscape:label="Ampere SM (sm_80)">
+      <rect x="34" y="280" width="986" height="490" rx="12" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+      <text x="56" y="318" font-size="30" font-weight="700" fill="#222222" text-anchor="start">Ampere SM (sm_80)</text>
+      <g id="register-file" inkscape:label="Register File (RF)">
+        <rect x="51" y="337" width="450" height="173" rx="11" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+        <text x="276" y="372" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">Register File (RF)</text>
+        <g>
+          <rect x="164.0" y="390.0" width="56.0" height="36.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="220.0" y="390.0" width="56.0" height="36.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="276.0" y="390.0" width="56.0" height="36.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="332.0" y="390.0" width="56.0" height="36.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="164" y="390" width="224" height="36" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+          <line x1="220.0" y1="390" x2="220.0" y2="426" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="276.0" y1="390" x2="276.0" y2="426" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="332.0" y1="390" x2="332.0" y2="426" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="276" y="459" font-size="25" font-weight="400" fill="#222222" text-anchor="middle">float4 registers[VECS]</text>
+        <text x="276" y="488" font-size="24" font-weight="400" fill="#222222" text-anchor="middle">16 FP16 / thread</text>
+      </g>
+      <g id="warp-shuffle" inkscape:label="Warp Shuffle + Smem">
+        <rect x="553" y="337" width="450" height="173" rx="11" fill="#F5F1F8" stroke="#6B4E84" stroke-width="0.75" />
+        <text x="778" y="372" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">Warp Shuffle + Smem</text>
+        <g>
+          <line x1="665.0" y1="390" x2="740.3333333333334" y2="399.12" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="665.0" y1="408.981" x2="740.3333333333334" y2="437.88" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="665.0" y1="427.962" x2="740.3333333333334" y2="399.12" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="665.0" y1="447" x2="740.3333333333334" y2="437.88" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="740.3333333333334" y1="399.12" x2="815.6666666666666" y2="399.12" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="740.3333333333334" y1="399.12" x2="815.6666666666666" y2="437.88" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="740.3333333333334" y1="437.88" x2="815.6666666666666" y2="399.12" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="740.3333333333334" y1="437.88" x2="815.6666666666666" y2="437.88" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="815.6666666666666" y1="399.12" x2="891.0" y2="390" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="815.6666666666666" y1="399.12" x2="891.0" y2="427.962" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="815.6666666666666" y1="437.88" x2="891.0" y2="408.981" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="815.6666666666666" y1="437.88" x2="891.0" y2="447" stroke="#6B4E84" stroke-width="1.35" stroke-linecap="round" />
+          <circle cx="665.0" cy="390" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="665.0" cy="408.981" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="665.0" cy="427.962" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="665.0" cy="447" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="740.3333333333334" cy="399.12" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="740.3333333333334" cy="437.88" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="815.6666666666666" cy="399.12" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="815.6666666666666" cy="437.88" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="891.0" cy="390" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="891.0" cy="408.981" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="891.0" cy="427.962" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+          <circle cx="891.0" cy="447" r="8" fill="#F5F1F8" stroke="#6B4E84" stroke-width="1.2" />
+        </g>
+        <text x="797" y="489" font-size="24" font-weight="700" fill="#6B4E84" text-anchor="middle">SHFL.BFLY x5 -&gt; s_t</text>
+      </g>
+      <g id="in-register-quantize" inkscape:label="In-Register Quantize">
+        <rect x="51" y="560" width="450" height="192" rx="11" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+        <text x="276" y="598" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">In-Register Quantize</text>
+        <g>
+          <rect x="105.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="133.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="161.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="189.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="105.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="133.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="161.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="189.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="105.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="133.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="161.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="189.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="105.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="133.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="161.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="189.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="105" y="617" width="112" height="66" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+          <line x1="133.0" y1="617" x2="133.0" y2="683" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="161.0" y1="617" x2="161.0" y2="683" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="189.0" y1="617" x2="189.0" y2="683" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="105" y1="633.5" x2="217" y2="633.5" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="105" y1="650.0" x2="217" y2="650.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="105" y1="666.5" x2="217" y2="666.5" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <path d="M 237 650 L 304 650" stroke="#222222" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-text)" />
+        <g>
+          <rect x="322.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="350.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="378.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="406.0" y="617.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="322.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="350.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="378.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="406.0" y="633.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="322.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="350.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="378.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="406.0" y="650.0" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="322.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="350.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="378.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="406.0" y="666.5" width="28.0" height="16.5" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="322" y="617" width="112" height="66" rx="0" fill="none" stroke="#2A7B72" stroke-width="1.1" />
+          <line x1="350.0" y1="617" x2="350.0" y2="683" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="378.0" y1="617" x2="378.0" y2="683" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="406.0" y1="617" x2="406.0" y2="683" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="322" y1="633.5" x2="434" y2="633.5" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="322" y1="650.0" x2="434" y2="650.0" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="322" y1="666.5" x2="434" y2="666.5" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="291" y="730" font-size="23" font-weight="700" fill="#B87333" text-anchor="middle">alignas(16) int8_t packed[16]</text>
+      </g>
+      <g id="dual-pool-store" inkscape:label="Dual-Pool Store">
+        <rect x="553" y="560" width="450" height="192" rx="11" fill="#EAF4F2" stroke="#2A7B72" stroke-width="0.75" />
+        <text x="778" y="596" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">Dual-Pool Store</text>
+        <text x="791" y="631" font-size="23" font-weight="700" fill="#2A7B72" text-anchor="middle">STG.E.128 (int4 / float4)</text>
+        <path d="M 778 642 C 778 665 663 643 663 669" stroke="#2A7B72" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+        <path d="M 778 642 C 778 665 893 643 893 669" stroke="#2C5E8A" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+        <g>
+          <rect x="602.0" y="673.0" width="24.4" height="14.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="626.4" y="673.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="650.8" y="673.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="675.2" y="673.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="699.6" y="673.0" width="24.4" height="14.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="602.0" y="687.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="626.4" y="687.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="650.8" y="687.0" width="24.4" height="14.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="675.2" y="687.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="699.6" y="687.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="602.0" y="701.0" width="24.4" height="14.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="626.4" y="701.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="650.8" y="701.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="675.2" y="701.0" width="24.4" height="14.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="699.6" y="701.0" width="24.4" height="14.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="602" y="673" width="122" height="42" rx="0" fill="none" stroke="#2A7B72" stroke-width="1.1" />
+          <line x1="626.4" y1="673" x2="626.4" y2="715" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="650.8" y1="673" x2="650.8" y2="715" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="675.2" y1="673" x2="675.2" y2="715" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="699.6" y1="673" x2="699.6" y2="715" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="602" y1="687.0" x2="724" y2="687.0" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="602" y1="701.0" x2="724" y2="701.0" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <g>
+          <rect x="832.0" y="673.0" width="24.4" height="14.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="856.4" y="673.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="880.8" y="673.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="905.2" y="673.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="929.6" y="673.0" width="24.4" height="14.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="832.0" y="687.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="856.4" y="687.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="880.8" y="687.0" width="24.4" height="14.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="905.2" y="687.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="929.6" y="687.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="832.0" y="701.0" width="24.4" height="14.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="856.4" y="701.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="880.8" y="701.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="905.2" y="701.0" width="24.4" height="14.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="929.6" y="701.0" width="24.4" height="14.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="832" y="673" width="122" height="42" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+          <line x1="856.4" y1="673" x2="856.4" y2="715" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="880.8" y1="673" x2="880.8" y2="715" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="905.2" y1="673" x2="905.2" y2="715" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="929.6" y1="673" x2="929.6" y2="715" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="832" y1="687.0" x2="954" y2="687.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="832" y1="701.0" x2="954" y2="701.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="663" y="740" font-size="24" font-weight="700" fill="#222222" text-anchor="middle">INT8 Pool</text>
+        <text x="893" y="740" font-size="24" font-weight="700" fill="#222222" text-anchor="middle">FP16 Pool</text>
+      </g>
+      <g id="kernel2-internal-flow" inkscape:label="Register dataflow">
+        <path d="M 501 422 L 553 422" stroke="#6B4E84" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-plum)" />
+        <path d="M 276 510 L 276 560" stroke="#B87333" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)" />
+        <path d="M 778 510 L 778 523 Q 778 534 766 534 L 386 534 Q 375 534 375 546 L 375 560" stroke="#6B4E84" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-plum)" />
+        <path d="M 501 650 L 553 650" stroke="#2A7B72" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+      </g>
+    </g>
+    <g id="kernel2-metrics" inkscape:label="Kernel 2 NCU summary">
+      <rect x="34" y="792" width="986" height="70" rx="10" fill="#EDF3F8" stroke="#2C5E8A" stroke-width="0.85" />
+      <text x="527" y="836" font-size="23" font-weight="700" fill="#222222" text-anchor="middle">NCU: 90.64 -&gt; 9.22 MB (-89.83% DRAM) · 790.6 GB/s (51.0% Mem)</text>
+    </g>
+  </g>
+  <g id="panel-b" inkscape:label="(b) Kernel 3">
+    <rect x="1060" y="22" width="1026" height="861" rx="13" fill="#F9FAFB" stroke="#DCE2EA" stroke-width="0.75" />
+    <text x="1080" y="62" font-size="31" font-weight="700" fill="#222222" text-anchor="start">(b) Kernel 3: Lock-Free Inverse Gather Unpermute + Dequant</text>
+    <g id="source-memory" inkscape:label="Source memory pools">
+      <g id="source-1" inkscape:label="FP16 Pool">
+        <rect x="1080" y="87" width="320" height="151" rx="11" fill="#EDF3F8" stroke="#2C5E8A" stroke-width="0.75" />
+        <text x="1240.0" y="127" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">FP16 Down Outputs</text>
+        <g>
+          <rect x="1153.0" y="145.0" width="34.8" height="31.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1187.8" y="145.0" width="34.8" height="31.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1222.6" y="145.0" width="34.8" height="31.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1257.4" y="145.0" width="34.8" height="31.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1292.2" y="145.0" width="34.8" height="31.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1153" y="145" width="174" height="31" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+          <line x1="1187.8" y1="145" x2="1187.8" y2="176" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1222.6" y1="145" x2="1222.6" y2="176" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1257.4" y1="145" x2="1257.4" y2="176" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1292.2" y1="145" x2="1292.2" y2="176" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="1240.0" y="209" font-size="24" font-weight="400" fill="#222222" text-anchor="middle">fp16_out_pool · 1x float4</text>
+      </g>
+      <g id="source-2" inkscape:label="INT32 Acc Pool">
+        <rect x="1413" y="87" width="320" height="151" rx="11" fill="#EAF4F2" stroke="#2A7B72" stroke-width="0.75" />
+        <text x="1573.0" y="127" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">INT32 Down Outputs</text>
+        <g>
+          <rect x="1486.0" y="145.0" width="34.8" height="31.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="1520.8" y="145.0" width="34.8" height="31.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="1555.6" y="145.0" width="34.8" height="31.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="1590.4" y="145.0" width="34.8" height="31.0" rx="0" fill="#EAF4F2" stroke="none" stroke-width="0" />
+          <rect x="1625.2" y="145.0" width="34.8" height="31.0" rx="0" fill="#D9EBE7" stroke="none" stroke-width="0" />
+          <rect x="1486" y="145" width="174" height="31" rx="0" fill="none" stroke="#2A7B72" stroke-width="1.1" />
+          <line x1="1520.8" y1="145" x2="1520.8" y2="176" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1555.6" y1="145" x2="1555.6" y2="176" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1590.4" y1="145" x2="1590.4" y2="176" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1625.2" y1="145" x2="1625.2" y2="176" stroke="#2A7B72" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="1573.0" y="209" font-size="24" font-weight="400" fill="#222222" text-anchor="middle">int32_out_pool · 2x int4</text>
+      </g>
+      <g id="source-3" inkscape:label="Dual Scales">
+        <rect x="1746" y="87" width="320" height="151" rx="11" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+        <text x="1906.0" y="127" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">Dual Scales</text>
+        <g>
+          <rect x="1819.0" y="145.0" width="34.8" height="31.0" rx="0" fill="#F2E4D4" stroke="none" stroke-width="0" />
+          <rect x="1853.8" y="145.0" width="34.8" height="31.0" rx="0" fill="#FCF6EE" stroke="none" stroke-width="0" />
+          <rect x="1888.6" y="145.0" width="34.8" height="31.0" rx="0" fill="#FCF6EE" stroke="none" stroke-width="0" />
+          <rect x="1923.4" y="145.0" width="34.8" height="31.0" rx="0" fill="#FCF6EE" stroke="none" stroke-width="0" />
+          <rect x="1958.2" y="145.0" width="34.8" height="31.0" rx="0" fill="#F2E4D4" stroke="none" stroke-width="0" />
+          <rect x="1819" y="145" width="174" height="31" rx="0" fill="none" stroke="#B87333" stroke-width="1.1" />
+          <line x1="1853.8" y1="145" x2="1853.8" y2="176" stroke="#B87333" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1888.6" y1="145" x2="1888.6" y2="176" stroke="#B87333" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1923.4" y1="145" x2="1923.4" y2="176" stroke="#B87333" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1958.2" y1="145" x2="1958.2" y2="176" stroke="#B87333" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="1906.0" y="209" font-size="23" font-weight="400" fill="#222222" text-anchor="middle">hidden_scale_pool · s_down</text>
+      </g>
+    </g>
+    <g id="coalesced-loads" inkscape:label="Coalesced Vector Loads">
+      <path d="M 1240 238 C 1240 307 1470 296 1573 326" stroke="#2C5E8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+      <path d="M 1906 238 C 1906 307 1676 296 1573 326" stroke="#B87333" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)" />
+      <path d="M 1573 238 L 1573 326" stroke="#2A7B72" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+      <rect x="1371" y="253" width="403" height="32" rx="0" fill="#F9FAFB" stroke="none" stroke-width="0" />
+      <text x="1591" y="277" font-size="26" font-weight="700" fill="#6B4E84" text-anchor="middle">Coalesced Vector Loads</text>
+    </g>
+    <g id="kernel3-sm" inkscape:label="Ampere SM (sm_80)">
+      <rect x="1080" y="326" width="986" height="444" rx="12" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+      <text x="1102" y="365" font-size="30" font-weight="700" fill="#222222" text-anchor="start">Ampere SM (sm_80)</text>
+      <g id="register-accumulator" inkscape:label="Lock-Free Register Accumulator">
+        <rect x="1097" y="385" width="530" height="367" rx="11" fill="#FCF6EE" stroke="#B87333" stroke-width="0.75" />
+        <text x="1362" y="433" font-size="28" font-weight="700" fill="#222222" text-anchor="middle">Lock-Free Register Accumulator</text>
+        <text x="1362" y="469" font-size="25" font-weight="400" fill="#222222" text-anchor="middle">(1 CTA per Token-Channel Tile)</text>
+        <g>
+          <rect x="1160.0" y="502.0" width="50.5" height="45.0" rx="0" fill="#E7DDEC" stroke="none" stroke-width="0" />
+          <rect x="1210.5" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1261.0" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1311.5" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1362.0" y="502.0" width="50.5" height="45.0" rx="0" fill="#E7DDEC" stroke="none" stroke-width="0" />
+          <rect x="1412.5" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1463.0" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1513.5" y="502.0" width="50.5" height="45.0" rx="0" fill="#F5F1F8" stroke="none" stroke-width="0" />
+          <rect x="1160" y="502" width="404" height="45" rx="0" fill="none" stroke="#6B4E84" stroke-width="1.1" />
+          <line x1="1210.5" y1="502" x2="1210.5" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1261.0" y1="502" x2="1261.0" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1311.5" y1="502" x2="1311.5" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1362.0" y1="502" x2="1362.0" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1412.5" y1="502" x2="1412.5" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1463.0" y1="502" x2="1463.0" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1513.5" y1="502" x2="1513.5" y2="547" stroke="#6B4E84" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="1374" y="592" font-size="24" font-weight="700" fill="#B87333" text-anchor="middle">float acc[8] += w * route_value</text>
+        <text x="1362" y="623" font-size="23" font-weight="400" fill="#222222" text-anchor="middle">FP16 and INT8 routes share this FP32 sum</text>
+        <rect x="1217" y="644" width="290" height="47" rx="8" fill="#EAF4F2" stroke="#2A7B72" stroke-width="0.9" />
+        <text x="1362.0" y="675.5" font-size="25" font-weight="700" fill="#222222" text-anchor="middle">Zero atomicAdd</text>
+      </g>
+      <g id="pack-commit" inkscape:label="Pack &amp; Commit">
+        <rect x="1681" y="385" width="368" height="367" rx="11" fill="#EDF3F8" stroke="#2C5E8A" stroke-width="0.75" />
+        <text x="1865" y="433" font-size="30" font-weight="700" fill="#222222" text-anchor="middle">Pack &amp; Commit</text>
+        <text x="1880" y="489" font-size="25" font-weight="700" fill="#2C5E8A" text-anchor="middle">1x STG.E.128 (float4)</text>
+        <path d="M 1865 505 L 1865 548" stroke="#2C5E8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+        <g>
+          <rect x="1756.0" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1792.3333333333333" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1828.6666666666667" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1865.0" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1901.3333333333333" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1937.6666666666667" y="558.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1756.0" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1792.3333333333333" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1828.6666666666667" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1865.0" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1901.3333333333333" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1937.6666666666667" y="584.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1756.0" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1792.3333333333333" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1828.6666666666667" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1865.0" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1901.3333333333333" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1937.6666666666667" y="610.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1756.0" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1792.3333333333333" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1828.6666666666667" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#DCE9F3" stroke="none" stroke-width="0" />
+          <rect x="1865.0" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1901.3333333333333" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1937.6666666666667" y="636.0" width="36.333333333333336" height="26.0" rx="0" fill="#EDF3F8" stroke="none" stroke-width="0" />
+          <rect x="1756" y="558" width="218" height="104" rx="0" fill="none" stroke="#2C5E8A" stroke-width="1.1" />
+          <line x1="1792.3333333333333" y1="558" x2="1792.3333333333333" y2="662" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1828.6666666666667" y1="558" x2="1828.6666666666667" y2="662" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1865.0" y1="558" x2="1865.0" y2="662" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1901.3333333333333" y1="558" x2="1901.3333333333333" y2="662" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1937.6666666666667" y1="558" x2="1937.6666666666667" y2="662" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1756" y1="584.0" x2="1974" y2="584.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1756" y1="610.0" x2="1974" y2="610.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+          <line x1="1756" y1="636.0" x2="1974" y2="636.0" stroke="#2C5E8A" stroke-width="0.85" stroke-linecap="round" />
+        </g>
+        <text x="1865" y="701" font-size="26" font-weight="700" fill="#222222" text-anchor="middle">Output [N, H] (FP16)</text>
+      </g>
+      <path d="M 1627 570 L 1681 570" stroke="#2C5E8A" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+    </g>
+    <g id="kernel3-metrics" inkscape:label="Kernel 3 NCU summary">
+      <rect x="1080" y="792" width="986" height="70" rx="10" fill="#EAF4F2" stroke="#2A7B72" stroke-width="0.85" />
+      <text x="1573" y="836" font-size="22.5" font-weight="700" fill="#222222" text-anchor="middle">NCU: 1,146.6 GB/s (56.3% Mem) · SASS: LDG.128(5), STG.128(1), F2FP(12)</text>
+    </g>
+  </g>
+</svg>

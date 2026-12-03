@@ -1,0 +1,23 @@
+DualMoE NCU metrics summary
+NCU --metrics: dram bytes, memory throughput %, SM %, duration
+
+phase               duration(ms)   dram_total(B)  effective(GB/s)    mem%     sm%
+------------------------------------------------------------------------------------
+eager_quant               0.4073        90638720           222.56   13.23   27.62
+triton_quant              0.0180         9051264           502.40   33.65   24.94
+cuda_quant                0.0232         9217152           396.74   40.49   21.95
+cuda_quant_sat            0.0358        28283264           790.57   50.96   27.28
+triton_unpermute          0.0194        23542016          1216.01   59.82   29.25
+cuda_unpermute            0.0206        23665536          1146.59   56.31   31.76
+router                    0.5783           73728             0.13    0.11    0.16
+fp16_gemm                 0.1780        64681856           363.35   60.63   71.80
+int8_gemm                 0.1203        31853312           264.81   59.95   56.95
+mixed_gemm                0.7193       431485056           599.90   48.41   43.84
+
+DRAM traffic reduction (PHASE_TOTAL dram__bytes.sum):
+  eager_quant  -> cuda_quant : 89.83%
+  triton_quant -> cuda_quant : -1.83%
+
+Interpretation: the register-cached CUDA kernel reads each token once, 
+while the eager path materializes several intermediate tensors. 
+Effective GB/s is derived from dram__bytes.sum / gpu__time_duration.sum.

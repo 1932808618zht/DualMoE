@@ -1,0 +1,422 @@
+% Silence IEEEtran.cls TU/ptm font probes under XeTeX/Tectonic prior to fontspec
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<-> ssub * lmr/m/n}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<-> ssub * lmr/bx/n}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<-> ssub * lmr/m/it}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<-> ssub * lmr/bx/it}{}
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% Native XeTeX/Tectonic Times New Roman font (matches IEEE Xplore DATE 2026 typography)
+\usepackage{fontspec}
+\setmainfont[SmallCapsFont={Times New Roman}]{Times New Roman}
+\setsansfont{Helvetica}
+\setmonofont[Scale=0.84]{Menlo}
+\emergencystretch=1.5em
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{flushend}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/figures/}}
+
+% IEEE Xplore DATE-style bold centered ALL-CAPS section headers
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.15ex plus 0.45ex minus 0.25ex}{0.45ex plus 0.2ex minus 0.1ex}{\normalfont\normalsize\bfseries\centering}}
+\def\subsection{\@startsection{subsection}{2}{\z@}{0.8ex plus 0.3ex minus 0.15ex}{0.25ex plus 0.15ex minus 0.1ex}{\normalfont\normalsize\itshape}}
+\makeatother
+
+% Unified Morandi palette matching Fig. 1 & Fig. 2 SVGs (#EDF3F8, #2A7B72)
+\definecolor{hlrow}{RGB}{237,243,248}
+\definecolor{gain}{RGB}{42,123,114}
+
+% Clean, balanced IEEE float spacing targeting 6 full pages
+\addtolength{\topmargin}{-0.12in}
+\addtolength{\textheight}{0.32in}
+\setlength{\textfloatsep}{4.2pt plus 1.2pt minus 1.2pt}
+\setlength{\dbltextfloatsep}{5.0pt plus 1.2pt minus 1.2pt}
+\setlength{\floatsep}{3.5pt plus 1.0pt minus 1.0pt}
+\setlength{\abovecaptionskip}{1.8pt}
+\setlength{\belowcaptionskip}{0.8pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\begin{document}
+
+\title{DualMoE: Engineering Runtime-Switchable Mixed-Precision MoE Inference on NVIDIA Ampere GPUs}
+
+\author{\IEEEauthorblockN{Haotian Zhang}
+\IEEEauthorblockA{\textit{Northeastern University}\\
+zhanghaotian@mails.neu.edu.cn}
+}
+
+\maketitle
+
+\begin{abstract}
+\bfseries
+Runtime mixed-precision quantization enables Mixture-of-Experts (MoE) models to preserve accuracy under distribution shifts, as demonstrated by \emph{DynaMo} (DATE~2026) through weight-only INT2--INT8 switching. However, implementing per-route FP16 and weight-and-activation INT8 switching in eager PyTorch incurs fragmented kernel launches and heavy intermediate DRAM traffic that negate INT8 Tensor Core gains. We present DualMoE, an independent C++17/CUDA systems study targeting native NVIDIA Ampere FP16 and INT8 Tensor Cores. The engine combines three fused CUDA stages (warp-shuffle top-$k$ routing with deterministic prefix scans, register-cached quantization with 128-bit vectorized permutation, and lock-free inverse-gather dequantization) over a 30-slice, 256-byte-aligned static memory arena and a fork-join dispatcher with eight shared cuBLAS worker streams. On a single NVIDIA A100 GPU (80~GB), DualMoE cuts quantization-permutation DRAM traffic by 89.83\%, sustains 1,146.59~GB/s during unpermutation, and achieves a 16.80$\times$ post-routing speedup over PyTorch Eager. Across controlled benchmarks, target-domain significance adaptation lowers synthetic domain-shift relative $L_2$ error by 34.4\%, while dynamic INT8 offloading reduces P99 latency by 11.5\% under severe Zipf skew. We further validate numerical parity by deploying the runtime onto pretrained OLMoE-1B-7B and Qwen1.5-MoE-A2.7B models.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\bfseries
+Mixture-of-Experts, Mixed-Precision Quantization, CUDA Kernel Fusion, Multi-Stream Execution, Roofline Analysis
+\end{IEEEkeywords}
+
+\section{INTRODUCTION}
+Sparse Mixture-of-Experts (MoE) architectures scale model capacity without proportional per-token compute by routing each token to only $k \ll E$ experts~\cite{shazeer2017outrageously,fedus2022switch}. Recently, Zheng \emph{et al.} proposed \emph{DynaMo} (DATE~2026)~\cite{dynamo2026}, showing that expert significance shifts across datasets and introducing runtime-switchable weight-only INT2--INT8 quantization paired with a salient FP16 channel cache.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig0_system_architecture.png}
+    \caption{Architecture of DualMoE. (a) Fused execution pipeline with shared cuBLAS worker streams. (b) 256-byte-aligned static memory arena.}
+    \label{fig:arch}
+\end{figure*}
+
+While dynamic precision switching is compelling algorithmically, realizing it efficiently on modern GPUs exposes a sharp systems bottleneck that we term the \emph{Quantization Break-Even Paradox}. On a single NVIDIA A100 GPU (80~GB), INT8 Tensor Cores double peak compute throughput over FP16, reaching 624~TOPS versus 312~TFLOPS~\cite{nvidia2020a100}, making weight-and-activation INT8 quantization~\cite{xiao2023smoothquant} attractive for compute-bound projections. Yet in eager PyTorch, per-token quantization and dual-pool scatter alone emit 38 kernel launches and 90.64~MB of DRAM traffic, making eager mixed-precision MoE $2.8\times$ slower than static FP16 at $N=1024$ (9.69~ms versus 3.45~ms). Without low-level operator fusion and disciplined memory management, runtime dispatch overhead completely erases the hardware advantage of INT8 compute.
+
+Inspired by DynaMo's runtime-switching paradigm, this technical report presents \textbf{DualMoE}, an independent single-GPU C++17/CUDA systems study. Rather than re-implementing DynaMo's offline Fuzzy C-Means clustering or weight-only INT2--INT8 dequantization, we investigate the orthogonal systems path of executing per-route FP16 and weight-and-activation INT8 inference directly on native NVIDIA Ampere FP16 and INT8 Tensor Cores. Specifically, our work makes three engineering contributions:
+\begin{enumerate}
+    \item \textbf{Deterministic Policy Reference and Baselines.} We formulate a decoupled per-route FP16/INT8 switching policy and build bit-verified PyTorch and OpenAI Triton~\cite{tillet2019triton} baselines to isolate compiler-level fusion gains from hand-written CUDA optimizations.
+    \item \textbf{Fused CUDA Kernels and Zero-Allocation Runtime.} We design three primary fused Ampere (\texttt{sm\_80}) operator stages paired with fused SwiGLU activations, backed by a single-\texttt{cudaMalloc} 30-slice static memory arena and a fork-join dispatcher with eight shared cuBLAS worker streams.
+    \item \textbf{Hardware-Grounded Evaluation and Pretrained Validation.} Through Nsight Compute, Nsight Systems, and \texttt{sm\_80} SASS profiling, we quantify memory-bound fusion gains, Tensor Core utilization, and a \textbf{16.80$\times$} post-routing speedup over PyTorch Eager, supplemented by perplexity validation on pretrained OLMoE-1B-7B and Qwen1.5-MoE-A2.7B models.
+\end{enumerate}
+
+\section{SYSTEM OVERVIEW AND POLICY ABSTRACTION}
+\label{sec:overview}
+
+\noindent\textbf{Execution Architecture.} Fig.~\ref{fig:arch} illustrates the end-to-end architecture of DualMoE on NVIDIA Ampere (\texttt{sm\_80}). The system separates lightweight precision control from a high-throughput GPU data plane. Raw router logits first enter a fused GPU routing and deterministic prefix-scan stage that partitions token routes into FP16 and INT8 pools. Next, a single-pass register-cached kernel quantizes INT8-assigned tokens and scatters both pools into contiguous 128-bit-aligned buffers. Gate and Up execute as successive fork-join stages on eight shared cuBLAS worker streams. After both joins, the main stream runs fused FP16 SwiGLU and INT8 dequant-SwiGLU-requant. Down follows on the same workers. Finally, a lock-free vectorized inverse-gather kernel dequantizes INT32 outputs and accumulates gate-weighted FP16 results. All resident FP16 and INT8 expert weights, per-output-channel INT8 weight scales, activation workspaces, and intermediate routing metadata live inside a single pre-allocated 30-slice static memory arena, avoiding dynamic allocator churn during steady-state inference.
+
+\noindent\textbf{Per-Route Precision Policy.} To share a common control plane across PyTorch, Triton, and CUDA while targeting native dual-precision Tensor Cores, we formulate precision selection at the route level. Given $N$ input tokens $X \in \mathbb{R}^{N \times H}$ routed to top-$k$ experts $(e_{t,r}, w_{t,r})$ for $r \in \{0,\dots,k{-}1\}$, a three-tier predicate $m_{t,r}$ assigns each route to FP16 or INT8:
+\begin{equation}
+m_{t,r} =
+\begin{cases}
+\mathrm{INT8}, & \text{if } w_{t,r} < \tau, \\
+\mathrm{INT8}, & \text{if } c_{\mathrm{FP16}}[e_{t,r}] \ge C_{\mathrm{cap}}, \\
+\mathrm{INT8}, & \text{if } S_{\mathrm{exp}}[e_{t,r}] < \theta_{\mathrm{sig}}, \\
+\mathrm{FP16}, & \text{otherwise},
+\end{cases}
+\label{eq:policy}
+\end{equation}
+where $c_{\mathrm{FP16}}[e]$ tracks the running FP16 token count assigned to expert $e$, $\tau$ is the gating confidence threshold, $C_{\mathrm{cap}}$ enforces per-expert FP16 capacity under routing skew, and $S_{\mathrm{exp}}[e]$ denotes the expert significance score.
+
+\noindent\textbf{Control/Data-Plane Decoupling.} Expressing precision assignment as Eq.~(\ref{eq:policy}) cleanly decouples policy parameters $(\tau, C_{\mathrm{cap}}, \theta_{\mathrm{sig}}, S_{\mathrm{exp}})$ from the underlying CUDA kernels. The caller supplies $\tau$, $\theta_{\mathrm{sig}}$, and the FP32 score vector. It can override the default capacity $\lfloor1.25Nk/E\rfloor$. CUDA computes the normalized top-$k$ weights and FP16 assignment counts on each batch. In the synthetic domain-shift experiment, PyTorch estimates scores using the batch mean gate probability $\bar p_e$ (full softmax) and the mean $L_2$ norm $\bar a_e$ of expert $e$'s FP16 FFN outputs. In the nondegenerate case,
+\[
+S_{\mathrm{exp}}[e] = \frac{\bar p_e \bar a_e}{\sum_{i=1}^{E} \bar p_i \bar a_i}.
+\]
+The adaptive strategy uses target-batch scores, while the static strategies reuse calibration scores. Because both FP16 weights and per-output-channel INT8 weights remain co-resident in the static memory arena, updating $S_{\mathrm{exp}}$ across domain shifts requires supplying a new score vector to the runtime, incurring zero weight re-quantization and zero arena reallocation.
+
+\section{FUSED CUDA KERNEL SUITE}
+\label{sec:kernels}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_kernel_anatomy.png}
+    \caption{GPU microarchitecture dataflow of our fused memory-bound kernels on NVIDIA A100 (\texttt{sm\_80}): (a) register-cached quantization pins each token row in SM registers via single-pass \texttt{LDG.E.128} loads and emits packed \texttt{int4}/\texttt{float4} stores ($-89.83\%$ DRAM traffic); (b) vectorized unpermutation performs lock-free inverse gather into one private FP32 \texttt{acc[8]} per thread for both precision paths, sustaining 1,146.59~GB/s effective bandwidth (56.31\% NCU memory throughput, 184 static \texttt{sm\_80} SASS instructions).}
+    \label{fig:anatomy}
+\end{figure*}
+Profiling our PyTorch baseline shows that every data-movement stage between GEMM projections is strictly memory-bound, with arithmetic intensity below $0.4$~FLOP/byte. Guided by IO-aware kernel fusion principles~\cite{dao2022flashattention}, we replace both eager PyTorch operators and Triton kernels~\cite{tillet2019triton} with three primary hand-written CUDA stages, complemented by fused FP16 SwiGLU and INT8 dequant-SwiGLU-requant kernels on the main stream. Fig.~\ref{fig:anatomy} illustrates the on-chip SM dataflow of our two main memory-bound stages on Ampere.
+
+\subsection{Fused Router and Deterministic Prefix Scan}
+\noindent\textbf{Warp-Shuffle Top-$k$.} In Python, constructing per-expert routing schedules on the host takes $60.829$~ms even from pre-computed top-$k$ indices. On GPU, our routing stage operates directly on raw logits through two consecutive kernels. First, \texttt{router\_\allowbreak topk\_\allowbreak kernel} launches 8 warps per CTA and maps one 32-lane warp to each token. Since $E \le 32$, each lane holds one expert logit in registers; row-wise maximum, exponential summation, and iterative top-$k$ selection complete via 5-round \texttt{\_\_shfl\_xor\_sync} butterfly reductions with zero shared-memory traffic, compiling to 20 \texttt{SHFL.BFLY} instructions within a 544-instruction \texttt{sm\_80} binary.
+
+\noindent\textbf{Deterministic Prefix Scan.} Second, \texttt{router\_\allowbreak scan\_\allowbreak kernel} runs a single 256-thread CTA that evaluates Eq.~(\ref{eq:policy}) deterministically in a single thread to preserve exact intra-expert row order and route-order agreement with the Python reference without \texttt{atomicAdd} races. It then computes an on-chip parallel Hillis-Steele expert prefix sum over 768~B of shared memory, holding six 32-element \texttt{int} arrays for FP16 and INT8 counts, prefixes, and cursors across dual \texttt{\_\_syncthreads()} barriers. At $N=512$ and $E=8$, the full GPU top-$k$, policy, and prefix-scan pipeline executes in $0.228$~ms.
+
+\subsection{Single-Pass Register-Cached Quantization and Permutation}
+For each INT8-assigned token $x_t \in \mathbb{R}^{H}$, per-token symmetric activation quantization computes:
+\begin{equation}
+\begin{aligned}
+s_t &= \max\!\left(\frac{\max_j |x_{t,j}|}{127.0},\, \epsilon\right), \\
+q_{t,j} &= \mathrm{clip}\!\left(\mathrm{round}\!\left(\frac{x_{t,j}}{s_t}\right),\, -128,\, 127\right).
+\end{aligned}
+\label{eq:quant}
+\end{equation}
+Eager PyTorch materializes intermediate tensors across 38 kernel launches (19 distinct kernels) and moves $90.64$~MB across DRAM. Fusing loading, reduction, quantization, and dual-pool scatter into one pass eliminates all redundant HBM round-trips.
+
+\begin{algorithm}[t]
+\caption{Single-Pass Register-Cached Quant + Permute}
+\label{alg:quant}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE $X \in \mathrm{FP16}^{N \times H}$, \texttt{dest}, \texttt{is\_int8}, template \texttt{VECS}
+\STATE $t \leftarrow \text{blockIdx.x}$, $\text{tid} \leftarrow \text{threadIdx.x}$
+\STATE $\text{reg}[0..\text{VECS}{-}1] \leftarrow \text{LDG.128}(X[t, \text{tid}])$ \COMMENT{1$\times$ DRAM read}
+\IF{$\exists\, r \in [0, k): \text{is\_int8}[t, r] = 1$}
+    \STATE $m_{\text{loc}} \leftarrow \max_{v,j} |\text{reg}[v]_j|$
+    \STATE $m_w \leftarrow \text{SHFL.BFLY\_MAX}(m_{\text{loc}}, 16 \to 1)$
+    \STATE $s_t \leftarrow \text{BlockReduceMax}(m_w) / 127.0$
+    \STATE Pack $q_{t,j}$ into \texttt{alignas(16) int8\_t packed[]}
+\ENDIF
+\FOR{$r = 0$ \TO $k - 1$}
+    \STATE $d \leftarrow \text{dest}[t, r]$
+    \IF{$\text{is\_int8}[t, r] = 1$}
+        \STATE $\text{STG.128}(\text{int8\_pool}[d], \text{int4}(\text{packed}))$
+        \STATE \textbf{if} $\text{tid}=0$ \textbf{then} $\text{scale}[d] \leftarrow s_t$ \textbf{end if}
+    \ELSE
+        \STATE $\text{STG.128}(\text{fp16\_pool}[d], \text{reg}[0..\text{VECS}{-}1])$
+    \ENDIF
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\noindent\textbf{Template Specialization and Alignment Guard.} As outlined in Algorithm~\ref{alg:quant}, our template kernel assigns one CTA per token and specializes block geometry for common hidden widths: 256 threads with \texttt{VECS=2} at $H=4096$, 256 threads with \texttt{VECS=1} at $H=2048$, and 128 threads with \texttt{VECS=1} at $H=1024$. Each token row stays pinned in SM registers after a single \texttt{LDG.E.128} pass, emitting 5 \texttt{SHFL.BFLY} and 15 \texttt{STG.E.128} instructions in the \texttt{VECS=2} binary. Non-multiple widths such as $H=1000$ fall back to a safe scalar path to preserve 16-byte alignment. Although A100's 40~MB L2 cache brings Triton ($9.05$~MB) and CUDA ($9.22$~MB) to nearly identical DRAM bytes, eliminating Python/Triton launch overhead and keeping rows register-resident makes CUDA \textbf{17.41$\times$} faster than Eager and \textbf{2.21$\times$--3.00$\times$} faster than Triton.
+
+\subsection{Lock-Free Vectorized Unpermutation and Dequantization}
+After dual-precision \texttt{down\_proj} GEMMs finish, each token's $k$ expert outputs reside across separate FP16 and INT32 pools. Rather than scattering via contended FP16 atomics, our unpermutation kernel launches a 2D grid \texttt{dim3(N, blocks\_y)} with one 256-thread CTA per 2048-channel token tile, using two CTAs per token at $H=4096$ (grid \texttt{(1024,2,1)} for $N=1024$). Each thread uses the same private FP32 \texttt{float acc[8]} for 8 contiguous channels across all $k$ routes.
+\begin{equation}
+\begin{aligned}
+v_{t,r,j} &=
+\begin{cases}
+o^{16}_{d,j}, & m_{t,r}=\mathrm{FP16},\\
+\mathrm{FP16}(o^{32}_{d,j}\,s_d\,s_{w,e,j}), & m_{t,r}=\mathrm{INT8},
+\end{cases}\\
+y_{t,j} &= \mathrm{FP16}\!\left(\sum_{r=0}^{k-1} w_{t,r}\,\mathrm{FP32}(v_{t,r,j})\right),
+\end{aligned}
+\label{eq:unperm}
+\end{equation}
+where $d = \mathrm{dest}[t,r]$, $w_{t,r}$ is the top-$k$ gate weight, $s_d$ is the per-route activation scale from INT8 SwiGLU requantization, and $s_{w,e,j}$ is the Down weight scale for expert $e=e_{t,r}$ and output channel $j$. The INT8 path rescales the INT32 Down output in FP32 and rounds it to FP16. Both paths widen to FP32 and accumulate into \texttt{acc[8]} using the gate weight. Each FP16 route issues one \texttt{float4} load, while each INT8 route issues two \texttt{int4} loads and two \texttt{float4} weight-scale loads, plus a scalar activation-scale load. After all routes are accumulated, each thread rounds its 8 results to FP16 and commits a single 128-bit store. Disassembly on \texttt{sm\_80} confirms a compact kernel with 184 static instructions, including five 128-bit load instructions across both branches, one 128-bit store, and packed FP32-to-FP16 conversions (Fig.~\ref{fig:anatomy}(b)).
+
+\section{STATIC MEMORY ARENA AND MULTI-STREAM RUNTIME}
+\label{sec:runtime}
+
+\subsection{30-Slice 256-Byte-Aligned Static Memory Arena}
+\texttt{Dual\allowbreak Precision\allowbreak ExpertPool} computes worst-case routed capacity $M_{\max} = N_{\max} \cdot k$ once at initialization, rounds every slice upward to 256 bytes, and issues a single \texttt{cudaMalloc} partitioned into \textbf{30 named buffers} (Fig.~\ref{fig:arch}(b)). These comprise 9 resident weight and scale slices, 12 FP16/INT8/INT32 activation workspaces, and 9 router metadata buffers storing top-$k$ indices, weights, precision masks, reason codes, expert offsets, and destination maps. Co-locating router metadata inside the arena removes all intermediate allocations along the \texttt{from\_logits} path; after warmup, invoking \texttt{forward\_moe\_cuda\_from\_logits} with a pre-allocated \texttt{out} buffer achieves a \textbf{0~B} PyTorch CUDA allocator peak delta.
+
+\subsection{Zero-Copy Row-Major cuBLAS and 8-Stream Fork-Join}
+\noindent\textbf{Zero-Copy Row-Major Equivalence.} PyTorch stores $X \in \mathbb{R}^{M \times K}$ and $W \in \mathbb{R}^{N \times K}$ in row-major layout, whereas cuBLAS expects column-major operands. Exploiting $(X W^T)^T = W X^T$, we invoke \texttt{cublasGemmEx} in transposed-first order with dimensions $(N, M, K)$ and leading dimensions $(K, K, N)$ to write row-major $Y \in \mathbb{R}^{M \times N}$ directly with zero transpose overhead. FP16 projections use \texttt{CUBLAS\_\allowbreak COMPUTE\_\allowbreak 32F}, while INT8 projections use \texttt{CUBLAS\_\allowbreak COMPUTE\_\allowbreak 32I} on INT8 Tensor Cores for $K \bmod 4 = 0$.
+
+\noindent\textbf{8-Stream Dynamic Round-Robin Dispatch.} The DualMoE runtime manages \textbf{eight shared cuBLAS worker streams} (non-blocking), each paired with a dedicated cuBLAS handle and a timing-disabled completion event. During dual-pool linear dispatch, the caller stream records a fork event; each non-empty expert slice is assigned round-robin across the 8 workers, waits on the fork event, launches concurrently, and signals its completion event before joining the caller stream. Gate, Up, and Down reuse these streams and join separately. Nsight Systems confirms concurrent execution across all 8 worker streams plus the caller stream, compressing NVTX trace duration from $71.77$~ms to $4.08$~ms.
+
+\section{EXPERIMENTAL EVALUATION}
+\label{sec:eval}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+All experiments run on an NVIDIA A100-SXM4-80GB (\texttt{sm\_80}) with CUDA~12.4 and PyTorch~2.5. The GPU provides 108 SMs, 80~GB HBM2e at 2,039.04~GB/s peak bandwidth, 312~TFLOPS FP16 peak compute, and 624~TOPS INT8 peak compute.
+
+We organize the evaluation around two complementary suites:
+\begin{itemize}
+    \item \textbf{Core Single-Layer Benchmarks.} We evaluate our standalone C++17/CUDA engine on controlled synthetic weights, activations, and routing distributions across two representative shapes: a Mixtral-scale layer ($H=I=4096, E=8, k=2$) for microbenchmarks, NCU/Roofline profiling, and Zipf skew, and a compact sweep shape ($H=1024, I=2816, E=8, k=2$) for batch-size scaling and synthetic domain shift. Batch-size scaling, Zipf skew, and synthetic domain shift report warmed-up GPU median ($p_{50}$) and tail ($p_{99}$) latencies, whereas per-stage microbenchmarks (Table~\ref{tab:micro}), multi-stream GEMM isolation, and Roofline points report single warmed-up GPU latencies.
+    \item \textbf{Pretrained-Model and Extended-Harness Validation.} On a separate multi-layer harness, we validate end-to-end perplexity (PPL) on two pretrained HuggingFace MoE models, \texttt{OLMoE-1B-7B-0924} (16 MoE layers, $E=64, k=8$)~\cite{muennighoff2025olmoe} and \texttt{Qwen1.5-MoE-A2.7B} (24 MoE layers, $E=60, k=4$)~\cite{qwenteam2024qwenmoe}, across WikiText-2, C4, and Python corpora, alongside a step-by-step optimization ablation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Synthetic Domain-Shift Fidelity on Shifted Domain~C ($N=256, H=1024, I=2816, \theta_{\mathrm{sig}}=0.20$).}
+\label{tab:cross}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Strategy} & \textbf{INT8} & \textbf{Cosine Sim.} & \textbf{Rel.\ $L_2$} & \textbf{$\Delta L_2$} & \textbf{$p_{50}$ (ms)} \\
+\midrule
+Static INT8 & 100.0\% & 0.999564 & 0.029535 & --- & 0.401 \\
+Static Calib. (A) & 100.0\% & 0.999564 & 0.029535 & --- & 0.421 \\
+Static Joint-Sig. & 100.0\% & 0.999564 & 0.029535 & --- & 0.425 \\
+\rowcolor{hlrow}
+\textbf{DualMoE} & \textbf{68.8\%} & \textcolor{gain}{\textbf{0.999812}} & \textbf{0.019389} & \textcolor{gain}{\textbf{$\downarrow$34.4\%}} & \textbf{0.438} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{fig4_cross_dataset_adaptation.pdf}
+    \caption{Fidelity (a) and latency (b) across synthetic shifted Domains~A, B, and C ($\theta_{\mathrm{sig}}=0.20$). Target-domain significance updates cut relative $L_2$ error by 34.4\%.}
+    \label{fig:cross}
+\end{figure}
+
+\subsection{Accuracy and Pretrained-Model Validation}
+\label{sec:accuracy}
+\noindent\textbf{Synthetic Cross-Domain Adaptation.} Updating significance metadata to match the active domain prevents severe precision collapse under distribution shift (Table~\ref{tab:cross}, Fig.~\ref{fig:cross}). Across three synthetic domains with shifted activation scales and expert hotspots, our adaptive policy refreshes $S_{\mathrm{exp}}$ from the current target-domain batch ($N=256$) prior to execution. Offline calibration on Domain~A and the static joint-significance baseline both collapse to 100\% INT8 on shifted Domain~C, yielding a cosine similarity of $0.999564$ and relative $L_2$ error of $0.029535$. Refreshing $S_{\mathrm{exp}}$ on Domain~C retains a $68.8\%$ INT8 mix, restoring cosine similarity to \textbf{0.999812} and cutting relative $L_2$ error by \textbf{34.4\%} to $0.019389$ at $p_{50}=0.438$~ms.
+
+\begin{table}[t]
+\centering
+\caption{Pretrained-Model Perplexity (PPL $\downarrow$) Across WikiText-2, C4, and Python Corpora.$^\ast$}
+\label{tab:realmodels}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Strategy} & \textbf{INT8\%} & \textbf{Wiki-2} & \textbf{C4} & \textbf{Python} & \textbf{Max $\Delta$} \\
+\midrule
+\textbf{OLMoE-1B} & HF FP16 Ref. & 0.0\% & 16.107 & 12.148 & 2.320 & --- \\
+\rowcolor{hlrow}
+ & \textbf{DualMoE FP16} & \textbf{0.0\%} & \textbf{16.107} & \textbf{12.152} & \textbf{2.320} & \textcolor{gain}{\textbf{$\le$0.004}} \\
+ & Static Calib. & 43.8--56.9\% & 16.087 & 12.164 & 2.344 & +0.024 \\
+ & Causal EMA & 40.2--52.1\% & 15.966 & 12.311 & 2.341 & +0.163 \\
+ & DualMoE INT8 & 100.0\% & 15.530 & 12.471 & 2.384 & +0.323 \\
+\midrule
+\textbf{Qwen1.5} & HF FP16 Ref. & 0.0\% & 9.528 & 10.022 & 2.239 & --- \\
+\rowcolor{hlrow}
+ & \textbf{DualMoE FP16} & \textbf{0.0\%} & \textbf{9.529} & \textbf{10.022} & \textbf{2.239} & \textcolor{gain}{\textbf{$\le$0.002}} \\
+ & Static Calib. & 54.5--55.4\% & 9.699 & 10.334 & 2.281 & +0.312 \\
+ & Causal EMA & 45.8--53.8\% & 10.381 & 10.209 & 2.620 & +0.853 \\
+ & DualMoE INT8 & 100.0\% & 9.865 & 10.489 & 2.331 & +0.467 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1.5pt}
+\raggedright\scriptsize $^\ast$Max $\Delta$ reports the largest PPL increase over HF FP16 across the three corpora. Static Calib.\ is calibrated on WikiText-2.
+\end{table}
+
+\noindent\textbf{Pretrained-Model Validation.} Multi-layer deployment on pretrained OLMoE-1B-7B and Qwen1.5-MoE-A2.7B confirms numerical parity while exposing a clear algorithmic boundary (Table~\ref{tab:realmodels}). First, DualMoE's FP16 path matches the HuggingFace FP16 reference within $\le 0.004$ PPL on OLMoE and $\le 0.002$ PPL on Qwen across all three corpora, verifying fidelity across 16 to 24 stacked MoE layers. Second, static mixed-precision switching offloads 44\%--57\% of routes to INT8 while cutting worst-case PPL degradation relative to full INT8 quantization ($+0.024$ vs.\ $+0.323$ on OLMoE; $+0.312$ vs.\ $+0.467$ on Qwen). However, causal windowed EMA tracking improves over static calibration on Qwen C4 ($10.209$ vs.\ $10.334$) and OLMoE Python ($2.341$ vs.\ $2.344$), yet spikes to $+0.853$ on Qwen WikiText-2. While our CUDA data plane preserves multi-layer accuracy, real pretrained weights require smoother or outlier-aware online estimators than simple windowed EMA.
+
+\subsection{Inference Speed and Hardware Utilization}
+\label{sec:speed}
+\noindent\textbf{Batch-Size Scaling.} DualMoE breaks the eager-mode latency wall across all batch sizes from $N=16$ to $N=1024$ at $H=1024, I=2816$ (Fig.~\ref{fig:e2e}). All C++ paths time full \texttt{from\_logits} execution including GPU routing and prefix scan, whereas Eager and Triton receive pre-computed routing schedules, making our speedups conservative lower bounds. Eager mixed-precision PyTorch stalls near $9.69$--$10.12$~ms due to fragmented kernel launches. In contrast, DualMoE scales smoothly to \textbf{1.099M tokens/s} at $0.932$~ms in switchable mode, delivering \textbf{10.40$\times$} speedup over Eager Mixed and \textbf{6.41$\times$} over Triton Mixed at $N=1024$. In static INT8 mode, it reaches \textbf{1.548M tokens/s} at $0.662$~ms, outperforming Eager FP16 by \textbf{5.22$\times$}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{fig1_e2e_latency_throughput.pdf}
+    \caption{Batch-size scaling on A100 ($N=16\dots 1024$, $H=1024, I=2816, E=8, k=2$). C++ times full \texttt{from\_logits} execution, whereas Eager and Triton time post-routing MoE only.}
+    \label{fig:e2e}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{fig2_ncu_dram_traffic_bandwidth.pdf}
+    \caption{Nsight Compute DRAM traffic (a) and effective bandwidth vs.\ A100 peak with NCU memory throughput \% in parentheses (b). Register-cached quantization cuts DRAM traffic by 89.83\%; vectorized unpermutation sustains 1,146.59~GB/s.}
+    \label{fig:ncu}
+\end{figure}
+
+\noindent\textbf{Nsight Compute and Roofline Utilization.} Hardware counters confirm that register-level fusion pushes memory-bound glue stages sharply toward A100's HBM2e ceiling (Figs.~\ref{fig:ncu} and~\ref{fig:roofline}). Register-cached quantization cuts DRAM traffic by \textbf{89.83\%}, dropping from $90.64$~MB to $9.22$~MB, and reaches \textbf{790.57~GB/s} at saturation ($N=2048$, $50.96\%$ NCU memory throughput). Vectorized unpermutation sustains \textbf{1,146.59~GB/s} effective bandwidth, corresponding to \textbf{56.23\%} of A100's 2,039.04~GB/s peak and \textbf{56.31\%} NCU memory throughput. On the A100 dual-precision Roofline, memory-bound fusion stages ($\text{AI} \approx 0.30$--$0.36$~FLOP/byte) climb steeply toward the HBM2e slope, while compute-bound GEMMs achieve \textbf{203.36~TFLOPS} for static FP16, \textbf{335.54~TOPS} for static INT8, and \textbf{159.06~TFLOPS} for mixed-precision GEMM at $\text{AI}=156.98$~FLOP/byte.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.92\columnwidth]{fig5_a100_roofline_trajectory.pdf}
+    \caption{NVIDIA A100-SXM4-80GB (\texttt{sm\_80}) single-operator dual-precision Roofline trajectory showing memory-bound fusion gains and compute-bound Tensor Core throughput.}
+    \label{fig:roofline}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Per-Stage Latency (ms) and Speedup on A100-SXM4-80GB ($N=512, E=8, k=2, H=I=4096$).$^\dagger$}
+\label{tab:micro}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Stage} & \textbf{Eager} & \textbf{Triton} & \textbf{CUDA} & \textbf{vs.\ Eag.} & \textbf{vs.\ Tri.} \\
+\midrule
+Router + Scan$^\dagger$ & 60.829 & --- & \textbf{0.228} & ---$^\dagger$ & --- \\
+Quant + Permute & 0.460 & 0.079 & \textbf{0.0264} & \textcolor{gain}{\textbf{$\uparrow$17.41$\times$}} & \textcolor{gain}{\textbf{$\uparrow$3.00$\times$}} \\
+Unperm + Dequant & 0.226 & 0.086 & \textbf{0.0334} & \textcolor{gain}{\textbf{$\uparrow$6.76$\times$}} & \textcolor{gain}{\textbf{$\uparrow$2.58$\times$}} \\
+\midrule
+\rowcolor{hlrow}
+\textbf{End-to-End MoE} & 15.532 & 11.739 & \textbf{0.924} & \textcolor{gain}{\textbf{$\uparrow$16.80$\times$}} & \textcolor{gain}{\textbf{$\uparrow$12.70$\times$}} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1.5pt}
+\raggedright\scriptsize $^\dagger$Python router times host policy on pre-computed top-$k$ (\texttt{perf\_counter}); CUDA times GPU top-$k$ + policy + scan (\texttt{cudaEvent}), so no direct ratio is reported. End-to-End MoE compares all backends on unified post-routing inputs.
+\end{table}
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+\noindent\textbf{Backend Fusion and SwiGLU Contribution.} Hand-written CUDA outperforms both PyTorch Eager and Triton at every pipeline stage on the Mixtral-scale workload (Table~\ref{tab:micro}). On unified post-routing inputs, CUDA completes end-to-end execution in \textbf{0.924~ms}, outperforming PyTorch Eager by \textbf{16.80$\times$} and Triton by \textbf{12.70$\times$}, with stage speedups of $3.00\times$ on quantization-permutation and $2.58\times$ on unpermutation over Triton. To decompose each optimization layer further, Table~\ref{tab:ladder} reports a supplementary step-by-step ablation on our extended harness ($N=512, H=1024, I=2816$). Replacing Eager data movement with Triton, hand-written CUDA, and C++ cuBLAS dispatch steadily reduces latency from $9.756$~ms to $2.301$~ms ($4.24\times$). Crucially, enabling fused FP16 and INT8 SwiGLU activation kernels drops latency to \textbf{0.436~ms}, a \textbf{5.28$\times$} single-step reduction, showing that eliminating unfused PyTorch activation round-trips between \texttt{gate/up} and \texttt{down} projections is the largest single driver of end-to-end speedup.
+
+\begin{table}[t]
+\centering
+\caption{Supplementary Step-by-Step Optimization Ablation (Post-Routing, $N=512, H=1024, I=2816, E=8, k=2$).$^\ddagger$}
+\label{tab:ladder}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{$p_{50}$ (ms)} & \textbf{$p_{99}$ (ms)} & \textbf{Step} & \textbf{Cumul.} \\
+\midrule
+PyTorch Eager Mixed & 9.756 & 10.201 & --- & 1.00$\times$ \\
++ Triton Quant / Unpermute & 6.099 & 6.194 & 1.60$\times$ & 1.60$\times$ \\
++ CUDA Quant / Unpermute & 4.209 & 4.260 & 1.45$\times$ & 2.32$\times$ \\
++ C++ cuBLAS Dispatch & 2.301 & 2.340 & 1.83$\times$ & 4.24$\times$ \\
+\rowcolor{hlrow}
+\textbf{+ Fused FP16/INT8 SwiGLU} & \textbf{0.436} & \textbf{0.468} & \textcolor{gain}{\textbf{5.28$\times$}} & \textcolor{gain}{\textbf{22.36$\times$}} \\
++ Static Arena Pre-Alloc.\ Out & 0.423 & 0.441 & 1.03$\times$ & \textcolor{gain}{\textbf{23.07$\times$}} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1.5pt}
+\raggedright\scriptsize $^\ddagger$Measured on our separate extended ablation harness ($27.5\%$ INT8 routes); isolates incremental post-routing gains prior to GPU router integration.
+\end{table}
+
+\noindent\textbf{Multi-Stream Concurrency.} Isolating dual-pool GEMM dispatch at $N=512$ and $H=I=4096$ (Fig.~\ref{fig:streams}), 8-stream fork-join executes mixed-precision GEMMs in \textbf{0.316~ms} compared to $3.216$~ms in PyTorch (\textbf{10.19$\times$}) and $0.375$~ms on single-stream C++ (\textbf{1.19$\times$}). Under all-INT8 dispatch, latency drops further to \textbf{0.171~ms}, surpassing PyTorch at $2.953$~ms by \textbf{17.23$\times$} and single-stream C++ at $0.200$~ms by \textbf{1.17$\times$}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{fig6_multistream_dispatch.pdf}
+    \caption{Isolated dual-pool GEMM dispatch latency.}
+    \label{fig:streams}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{fig3_zipf_skew_tail_latency.pdf}
+    \caption{Median and tail latency under Zipf routing skew.}
+    \label{fig:zipf}
+\end{figure}
+
+\noindent\textbf{Dynamic Switching Under Zipf Skew.} Under severe routing skew, capacity-guarded INT8 offloading cuts tail latency below static FP16 (Fig.~\ref{fig:zipf}). Sweeping synthetic Zipf skew $s \in [0.0, 2.0]$ at $N=512$ and $H=I=4096$, adding a $+3.0$ hotspot logit bias at $s=2.0$ concentrates \textbf{73.24\%} of all top-1 routes onto a single expert. Under this bottleneck, static FP16 incurs $p_{99}=1.112$~ms, whereas DualMoE dynamically offloads \textbf{76.17\%} of routes to INT8, compressing $p_{99}$ to \textbf{0.984~ms} (\textbf{11.5\%} lower than FP16) while preserving cosine similarity \textbf{0.999704} versus $0.999506$ for static INT8.
+
+\subsection{Overhead and Bottleneck Discussion}
+\label{sec:overhead}
+\noindent\textbf{Dual-Pool Splitting Overhead vs.\ Skew Crossover.} Under balanced routing at $N=1024$ ($17.6\%$ INT8 share in Fig.~\ref{fig:e2e}), splitting tokens across separate FP16 and INT8 pools makes our switchable runtime ($0.932$~ms) slightly slower than single-pool static FP16 ($0.725$~ms) because smaller per-pool GEMMs underutilize A100's 108 SMs. Dynamic switching pays off once hotspot skew concentrates load onto a few experts (Fig.~\ref{fig:zipf}), where INT8 Tensor Core throughput outweighs dual-pool launch overhead.
+
+\noindent\textbf{Memory Residency Trade-Off.} Keeping both FP16 and INT8 weights co-resident inside our 30-slice static arena increases static HBM footprint relative to static FP16 deployment, but eliminates steady-state allocator jitter.
+
+\noindent\textbf{Orthogonality to Structural Load Imbalance.} Runtime precision switching does not alter the router's target \texttt{expert\_id}. At $s=2.0$, the hottest expert still receives 73.24\% of token routes, forcing the capacity guard to downgrade 76.17\% of routes to INT8. Its true architectural role is therefore a \textbf{training-free, single-GPU tail-latency absorber orthogonal to structural load balancing} such as auxiliary losses~\cite{fedus2022switch} or dynamic expert replication.
+
+\noindent\textbf{Scaling Frontiers.} Three engineering boundaries emerge for production deployment. First, scaling to $N \gg 4096$ requires replacing \texttt{router\_scan\_kernel}'s single-thread policy loop with a two-pass block histogram and prefix scan. Second, extending to multi-GPU Expert Parallelism can quantize FP16 activations to INT8 \emph{before} All-to-All transfers to halve inter-node payload while overlapping communication with local compute. Third, ultra-wide hidden layers ($H \ge 8192$) exceed per-CTA register budgets and require 512-thread CTAs or shared-memory tiling.
+
+\section{CONCLUSION}
+\begingroup
+\addtolength{\baselineskip}{-0.55pt}
+We presented DualMoE, an independent C++17/CUDA systems study inspired by DynaMo that resolves the eager-mode Quantization Break-Even Paradox for mixed-precision FP16/INT8 MoE inference on NVIDIA Ampere Tensor Cores. By combining three fused CUDA operator stages and fused SwiGLU activations with a 30-slice static memory arena and a fork-join runtime with eight shared cuBLAS worker streams, DualMoE eliminates intermediate allocation churn and memory-bound launch bottlenecks. On a single NVIDIA A100 GPU (80~GB), hardware counters verify an 89.83\% reduction in quantization-permutation DRAM traffic and 1,146.59~GB/s unpermutation bandwidth. The microbenchmark reports a 16.80$\times$ post-routing speedup over PyTorch Eager.\looseness=-1
+
+Across controlled benchmarks, target-domain significance adaptation cuts synthetic domain-shift relative $L_2$ error by 34.4\%, while capacity-guarded INT8 offloading lowers P99 tail latency by 11.5\% under severe Zipf skew. Supplementary validation on pretrained OLMoE-1B-7B and Qwen1.5-MoE-A2.7B further confirms multi-layer FP16 perplexity parity while revealing that real pretrained weights require smoother, outlier-aware online estimators than naive windowed EMA. Extending this single-GPU foundation to multi-GPU Expert Parallelism with pre-communication INT8 quantization and parallel large-batch router scans remains promising \mbox{future work.}
+
+\endgroup
+
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.5pt}
+\begin{thebibliography}{9}
+\bibitem{shazeer2017outrageously}
+N.~Shazeer, A.~Mirhoseini, K.~Maziarz, A.~Davis, Q.~Le, G.~Hinton, and J.~Dean, ``Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer,'' in \emph{Proc.\ International Conference on Learning Representations (ICLR)}, 2017.
+
+\bibitem{fedus2022switch}
+W.~Fedus, B.~Zoph, and N.~Shazeer, ``Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity,'' \emph{Journal of Machine Learning Research (JMLR)}, vol.~23, no.~120, pp.~1--39, 2022.
+
+\bibitem{dynamo2026}
+Z.~Zheng, X.~Cui, S.~Zheng, M.~Li, J.~Chen, Y.~Liang, and X.~Chen, ``DynaMo: Runtime Switchable Quantization for MoE with Cross-Dataset Adaptation,'' in \emph{Proc.\ Design, Automation \& Test in Europe Conference (DATE)}, 2026.
+
+\bibitem{xiao2023smoothquant}
+G.~Xiao, J.~Lin, M.~Seznec, H.~Wu, J.~Demouth, and S.~Han, ``SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,'' in \emph{Proc.\ International Conference on Machine Learning (ICML)}, PMLR, vol.~202, 2023.
+
+\bibitem{nvidia2020a100}
+NVIDIA Corporation, ``NVIDIA A100 Tensor Core GPU Architecture,'' Whitepaper, v1.0, May~2020. [Online]. Available: \url{https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-ampere-architecture-whitepaper.pdf}
+
+\bibitem{tillet2019triton}
+P.~Tillet, H.~T.~Kung, and D.~Cox, ``Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations,'' in \emph{Proc.\ 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)}, 2019.
+
+\bibitem{dao2022flashattention}
+T.~Dao, D.~Y.~Fu, S.~Ermon, A.~Rudra, and C.~R\'e, ``FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022.
+
+\bibitem{muennighoff2025olmoe}
+N.~Muennighoff \emph{et al.}, ``OLMoE: Open Mixture-of-Experts Language Models,'' in \emph{Proc.\ International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem{qwenteam2024qwenmoe}
+Qwen Team, ``Qwen1.5-MoE: Matching 7B Model Performance with 1/3 Activated Parameters,'' Technical Blog, Mar.~2024. [Online]. Available: \url{https://qwenlm.github.io/blog/qwen-moe/}
+\end{thebibliography}
+
+\end{document}

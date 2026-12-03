@@ -1,0 +1,266 @@
+nsys driver done: N=512, fp16=422, int8=602
+Generating '/tmp/nsys-report-9b35.qdstrm'
+
+[1/7] [0%                          ] mini_dynamoe_timeline.nsys-rep
+[1/7] [0%                          ] mini_dynamoe_timeline.nsys-rep
+[1/7] [12%                         ] mini_dynamoe_timeline.nsys-rep
+[1/7] [14%                         ] mini_dynamoe_timeline.nsys-rep
+[1/7] [=16%                        ] mini_dynamoe_timeline.nsys-rep
+[1/7] [=================73%        ] mini_dynamoe_timeline.nsys-rep
+[1/7] [=================74%        ] mini_dynamoe_timeline.nsys-rep
+[1/7] [==================75%       ] mini_dynamoe_timeline.nsys-rep
+[1/7] [==================76%       ] mini_dynamoe_timeline.nsys-rep
+[1/7] [==================78%       ] mini_dynamoe_timeline.nsys-rep
+[1/7] [===================79%      ] mini_dynamoe_timeline.nsys-rep
+[1/7] [===================80%      ] mini_dynamoe_timeline.nsys-rep
+[1/7] [===================81%      ] mini_dynamoe_timeline.nsys-rep
+[1/7] [===================82%      ] mini_dynamoe_timeline.nsys-rep
+[1/7] [====================83%     ] mini_dynamoe_timeline.nsys-rep
+[1/7] [====================85%     ] mini_dynamoe_timeline.nsys-rep
+[1/7] [========================100%] mini_dynamoe_timeline.nsys-rep
+[1/7] [========================100%] mini_dynamoe_timeline.nsys-rep
+
+[2/7] [0%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [1%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [2%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [3%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [4%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [5%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [6%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [7%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [8%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [9%                          ] mini_dynamoe_timeline.sqlite
+[2/7] [10%                         ] mini_dynamoe_timeline.sqlite
+[2/7] [11%                         ] mini_dynamoe_timeline.sqlite
+[2/7] [12%                         ] mini_dynamoe_timeline.sqlite
+[2/7] [13%                         ] mini_dynamoe_timeline.sqlite
+[2/7] [14%                         ] mini_dynamoe_timeline.sqlite
+[2/7] [=15%                        ] mini_dynamoe_timeline.sqlite
+[2/7] [=16%                        ] mini_dynamoe_timeline.sqlite
+[2/7] [=17%                        ] mini_dynamoe_timeline.sqlite
+[2/7] [==18%                       ] mini_dynamoe_timeline.sqlite
+[2/7] [==19%                       ] mini_dynamoe_timeline.sqlite
+[2/7] [==20%                       ] mini_dynamoe_timeline.sqlite
+[2/7] [==21%                       ] mini_dynamoe_timeline.sqlite
+[2/7] [===22%                      ] mini_dynamoe_timeline.sqlite
+[2/7] [===23%                      ] mini_dynamoe_timeline.sqlite
+[2/7] [===24%                      ] mini_dynamoe_timeline.sqlite
+[2/7] [====25%                     ] mini_dynamoe_timeline.sqlite
+[2/7] [====26%                     ] mini_dynamoe_timeline.sqlite
+[2/7] [====27%                     ] mini_dynamoe_timeline.sqlite
+[2/7] [====28%                     ] mini_dynamoe_timeline.sqlite
+[2/7] [=====29%                    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====30%                    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====31%                    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====32%                    ] mini_dynamoe_timeline.sqlite
+[2/7] [======33%                   ] mini_dynamoe_timeline.sqlite
+[2/7] [======34%                   ] mini_dynamoe_timeline.sqlite
+[2/7] [======35%                   ] mini_dynamoe_timeline.sqlite
+[2/7] [=======36%                  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======37%                  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======38%                  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======39%                  ] mini_dynamoe_timeline.sqlite
+[2/7] [========40%                 ] mini_dynamoe_timeline.sqlite
+[2/7] [========41%                 ] mini_dynamoe_timeline.sqlite
+[2/7] [========42%                 ] mini_dynamoe_timeline.sqlite
+[2/7] [=========43%                ] mini_dynamoe_timeline.sqlite
+[2/7] [=========44%                ] mini_dynamoe_timeline.sqlite
+[2/7] [=========45%                ] mini_dynamoe_timeline.sqlite
+[2/7] [=========46%                ] mini_dynamoe_timeline.sqlite
+[2/7] [==========47%               ] mini_dynamoe_timeline.sqlite
+[2/7] [==========48%               ] mini_dynamoe_timeline.sqlite
+[2/7] [==========49%               ] mini_dynamoe_timeline.sqlite
+[2/7] [===========50%              ] mini_dynamoe_timeline.sqlite
+[2/7] [===========51%              ] mini_dynamoe_timeline.sqlite
+[2/7] [===========52%              ] mini_dynamoe_timeline.sqlite
+[2/7] [===========53%              ] mini_dynamoe_timeline.sqlite
+[2/7] [============54%             ] mini_dynamoe_timeline.sqlite
+[2/7] [============55%             ] mini_dynamoe_timeline.sqlite
+[2/7] [============56%             ] mini_dynamoe_timeline.sqlite
+[2/7] [============57%             ] mini_dynamoe_timeline.sqlite
+[2/7] [=============58%            ] mini_dynamoe_timeline.sqlite
+[2/7] [=============59%            ] mini_dynamoe_timeline.sqlite
+[2/7] [=============60%            ] mini_dynamoe_timeline.sqlite
+[2/7] [==============61%           ] mini_dynamoe_timeline.sqlite
+[2/7] [==============62%           ] mini_dynamoe_timeline.sqlite
+[2/7] [==============63%           ] mini_dynamoe_timeline.sqlite
+[2/7] [==============64%           ] mini_dynamoe_timeline.sqlite
+[2/7] [===============65%          ] mini_dynamoe_timeline.sqlite
+[2/7] [===============66%          ] mini_dynamoe_timeline.sqlite
+[2/7] [===============67%          ] mini_dynamoe_timeline.sqlite
+[2/7] [================68%         ] mini_dynamoe_timeline.sqlite
+[2/7] [================69%         ] mini_dynamoe_timeline.sqlite
+[2/7] [================70%         ] mini_dynamoe_timeline.sqlite
+[2/7] [================71%         ] mini_dynamoe_timeline.sqlite
+[2/7] [=================72%        ] mini_dynamoe_timeline.sqlite
+[2/7] [=================73%        ] mini_dynamoe_timeline.sqlite
+[2/7] [=================74%        ] mini_dynamoe_timeline.sqlite
+[2/7] [==================75%       ] mini_dynamoe_timeline.sqlite
+[2/7] [==================76%       ] mini_dynamoe_timeline.sqlite
+[2/7] [==================77%       ] mini_dynamoe_timeline.sqlite
+[2/7] [==================78%       ] mini_dynamoe_timeline.sqlite
+[2/7] [===================79%      ] mini_dynamoe_timeline.sqlite
+[2/7] [===================80%      ] mini_dynamoe_timeline.sqlite
+[2/7] [===================81%      ] mini_dynamoe_timeline.sqlite
+[2/7] [===================82%      ] mini_dynamoe_timeline.sqlite
+[2/7] [====================83%     ] mini_dynamoe_timeline.sqlite
+[2/7] [====================84%     ] mini_dynamoe_timeline.sqlite
+[2/7] [====================85%     ] mini_dynamoe_timeline.sqlite
+[2/7] [=====================86%    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====================87%    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====================88%    ] mini_dynamoe_timeline.sqlite
+[2/7] [=====================89%    ] mini_dynamoe_timeline.sqlite
+[2/7] [======================90%   ] mini_dynamoe_timeline.sqlite
+[2/7] [======================91%   ] mini_dynamoe_timeline.sqlite
+[2/7] [======================92%   ] mini_dynamoe_timeline.sqlite
+[2/7] [=======================93%  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======================94%  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======================95%  ] mini_dynamoe_timeline.sqlite
+[2/7] [=======================96%  ] mini_dynamoe_timeline.sqlite
+[2/7] [========================97% ] mini_dynamoe_timeline.sqlite
+[2/7] [========================98% ] mini_dynamoe_timeline.sqlite
+[2/7] [========================99% ] mini_dynamoe_timeline.sqlite
+[2/7] [========================100%] mini_dynamoe_timeline.sqlite
+[2/7] [========================100%] mini_dynamoe_timeline.sqlite
+[3/7] Executing 'nvtx_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)   Style               Range            
+ --------  ---------------  ---------  ------------  ------------  ----------  ----------  -----------  -------  -----------------------------
+     89.7       71,770,628          1  71,770,628.0  71,770,628.0  71,770,628  71,770,628          0.0  PushPop  PyTorch_Eager_MoE            
+      5.2        4,167,879          1   4,167,879.0   4,167,879.0   4,167,879   4,167,879          0.0  PushPop  Cpp_SingleStream_MoE         
+      5.1        4,084,071          1   4,084,071.0   4,084,071.0   4,084,071   4,084,071          0.0  PushPop  Mini_DynaMoE_MultiStream_CUDA
+
+[4/7] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)    Max (ns)   StdDev (ns)                      Name                     
+ --------  ---------------  ---------  -----------  -----------  ---------  ----------  -----------  ---------------------------------------------
+     77.8      289,563,019      4,350     66,566.2      4,649.0      2,750  60,971,747  1,199,559.0  cudaLaunchKernel                             
+      9.2       34,172,258         15  2,278,150.5  1,650,302.0    786,564   4,901,946  1,437,510.1  cuLibraryLoadData                            
+      7.9       29,575,305        296     99,916.6      6,878.5      2,505   9,096,881    900,037.4  cudaMemcpyAsync                              
+      1.3        4,658,286        284     16,402.4     10,214.0      1,423     111,670     17,544.2  cudaStreamSynchronize                        
+      1.2        4,325,405         44     98,304.7     53,093.5      1,827     954,226    191,858.5  cudaMalloc                                   
+      0.7        2,540,380         38     66,852.1      3,155.0        351   1,861,454    300,599.0  cudaFree                                     
+      0.6        2,402,209          1  2,402,209.0  2,402,209.0  2,402,209   2,402,209          0.0  cudaGetDeviceProperties_v2_v12000            
+      0.3        1,072,917        288      3,725.4      3,455.5      2,805      19,585      1,427.8  cuLaunchKernel                               
+      0.3        1,013,040        288      3,517.5        270.5        246     926,854     54,597.8  cuKernelGetFunction                          
+      0.2          865,800          4    216,450.0     11,609.5     10,098     832,483    410,689.5  cudaHostAlloc                                
+      0.1          458,307        648        707.3        602.5        463      32,159      1,263.4  cudaEventRecord                              
+      0.1          431,967        702        615.3        565.5        498       2,995        176.9  cudaStreamWaitEvent                          
+      0.1          209,988        209      1,004.7        561.0        357      23,837      1,699.5  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+      0.1          186,313        191        975.5        364.0        297      43,414      3,938.3  cudaEventCreateWithFlags                     
+      0.0          183,049        810        226.0        160.0         86      31,374      1,099.9  cuGetProcAddress_v2                          
+      0.0          119,421        432        276.4        236.0        209       1,945        135.2  cudaStreamGetCaptureInfo_v2_v11030           
+      0.0          116,800          9     12,977.8      2,929.0      2,132      73,034     23,576.0  cudaStreamCreateWithFlags                    
+      0.0          102,377        173        591.8        310.0        252      32,512      2,545.0  cudaEventDestroy                             
+      0.0           62,655         38      1,648.8      1,099.5        990       6,734      1,340.8  cudaDeviceSynchronize                        
+      0.0           54,232          9      6,025.8      4,994.0      3,902      13,509      2,976.6  cudaMemcpy                                   
+      0.0           36,571          3     12,190.3        180.0        130      36,261     20,845.8  cuModuleGetLoadingMode                       
+      0.0           29,654         15      1,976.9      1,520.0        322       7,949      1,744.6  cudaStreamIsCapturing_v10000                 
+      0.0           24,129          9      2,681.0      1,867.0      1,693       7,733      1,959.5  cudaStreamDestroy                            
+      0.0           15,233          5      3,046.6      2,327.0      1,905       5,121      1,325.6  cudaEventQuery                               
+      0.0           14,545          1     14,545.0     14,545.0     14,545      14,545          0.0  cudaMemset                                   
+      0.0            9,340         15        622.7        605.0        479         965        122.4  cuLibraryGetKernel                           
+      0.0            9,152          1      9,152.0      9,152.0      9,152       9,152          0.0  cudaFreeHost                                 
+      0.0            3,103          3      1,034.3      1,081.0        939       1,083         82.6  cuInit                                       
+      0.0              995          2        497.5        497.5        300         695        279.3  cudaGetDriverEntryPoint_v11030               
+
+[5/7] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     27.8       14,240,966        144  98,895.6  65,152.5    64,928   166,882     47,931.9  ampere_igemm_int8_128x128_ldg4_nn                                                                   
+     11.3        5,814,467        144  40,378.2  40,159.5    39,264    42,432        713.1  void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::n…
+      9.9        5,096,802        354  14,397.7   5,408.0     4,768   136,896     17,834.0  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      6.9        3,530,761        288  12,259.6   9,248.0     8,704    38,720      5,319.1  void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8_64x64_64x6_tn_align16>(T1::Params)          
+      5.0        2,543,846        437   5,821.2   4,800.0     4,416   137,216     10,853.7  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      3.0        1,553,929        144  10,791.2  10,800.0    10,176    11,487        337.0  ampere_fp16_s16816gemm_fp16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn                                 
+      2.5        1,260,228        100  12,602.3  13,120.0     5,216    81,248     11,498.2  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapp…
+      2.0        1,030,439         96  10,733.7  10,400.5    10,016    13,088        895.6  mini_dynamoe::<unnamed>::dequant_swiglu_quant_vector_kernel(const int *, const int *, const float *…
+      2.0        1,019,274         62  16,439.9  14,592.5    11,456    28,289      5,434.4  ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_64x4_tn                                          
+      2.0        1,005,891        234   4,298.7   4,224.0     3,808     5,376        329.9  void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::n…
+      1.7          871,620        202   4,315.0   2,784.0     2,272   108,929     12,811.2  void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(a…
+      1.7          869,414         54  16,100.3  13,120.0    12,352    34,849      5,173.9  ampere_fp16_s16816gemm_fp16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn                                 
+      1.7          867,842        103   8,425.7   4,576.0     3,040   138,624     22,634.5  void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::n…
+      1.7          865,155         99   8,738.9   4,896.0     4,736   131,840     21,813.7  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      1.7          863,497        180   4,797.2   4,816.0     3,968     6,080        600.9  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      1.6          798,364         90   8,870.7   8,896.0     8,416     9,312        201.1  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      1.5          755,714         72  10,496.0  10,096.0     8,800    24,704      2,519.8  ampere_s16816gemm_fp16_128x64_ldg8_stages_32x6_tn                                                   
+      1.2          607,389        193   3,147.1   3,168.0     2,304     3,744        256.9  void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, floa…
+      1.2          601,187         99   6,072.6   2,976.0     2,752   107,840     17,571.1  void at::native::vectorized_elementwise_kernel<(int)4, at::native::round_kernel_cuda(at::TensorIter…
+      1.2          589,957         99   5,959.2   2,848.0     2,592   108,065     17,785.1  void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<float>, at::detail::A…
+      1.0          538,050         96   5,604.7   5,632.0     4,512     6,144        381.7  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<bool, at::native::func_wrappe…
+      1.0          536,547         90   5,961.6   5,984.0     5,472     7,424        390.7  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      1.0          493,255         16  30,828.4  30,961.0    30,176    31,681        527.8  sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize96x128x32_stage4_warpsize2x2x1_tensor16x8x16_kernel   
+      0.9          480,487         90   5,338.7   5,184.0     4,800     6,464        415.0  void at::native::indexFuncLargeIndex<float, long, unsigned int, (int)2, (int)2, (int)-2, (bool)1, a…
+      0.8          434,691        138   3,149.9   3,136.0     2,976     3,296         66.2  void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy…
+      0.8          418,303        138   3,031.2   2,848.0     2,656     3,744        338.8  void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cuda_detail::cub::DeviceReducePolicy<int,…
+      0.8          405,953         36  11,276.5  11,296.0    10,944    11,584        159.1  ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64x6_tn                                           
+      0.6          316,322         48   6,590.0   6,176.0     5,792     8,896        910.0  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.6          286,404        138   2,075.4   2,080.5     1,952     2,113         50.8  void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, (bool)1>,…
+      0.5          256,000         72   3,555.6   3,424.0     3,264     6,753        497.5  void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __half, float, __half, (bool)1, (b…
+      0.5          255,553         96   2,662.0   2,560.0     2,240     3,680        305.2  void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<bool, bool, bool, …
+      0.5          235,424         99   2,378.0   2,336.0     2,112     3,296        187.3  void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<float, float, floa…
+      0.5          235,008         48   4,896.0   4,896.0     4,672     5,248         93.6  void at::native::<unnamed>::write_indices<int>(long *, at::native::<unnamed>::TensorDims<T1>, int, …
+      0.4          220,670         18  12,259.4  10,609.0     9,311    22,143      3,982.0  ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_32x6_tn                                          
+      0.4          195,295         50   3,905.9   3,296.0     3,072     6,944      1,281.2  void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::silu_kernel(at::Tenso…
+      0.4          185,503         36   5,152.9   4,224.0     3,872    12,832      2,262.9  void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, __half, __half, float, __half, (bool)1, (…
+      0.3          167,937         50   3,358.7   2,944.0     2,688     5,408        931.5  void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<c10::Half, c10::Ha…
+      0.3          162,561         48   3,386.7   3,296.0     3,168     3,968        235.4  void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::silu_kernel(at::Tenso…
+      0.3          137,281         48   2,860.0   2,848.0     2,816     3,104         61.1  void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, bool, …
+      0.2          105,472         12   8,789.3   8,783.5     8,704     8,992         81.0  mini_dynamoe::<unnamed>::swiglu_fp16_vector_kernel(const __half *, const __half *, __half *, long)  
+      0.2           94,914         25   3,796.6   3,808.0     3,584     4,064        195.6  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      0.1           76,832         13   5,910.2   5,952.0     5,152     6,112        238.9  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      0.1           76,352         12   6,362.7   6,368.0     6,208     6,528        102.0  mini_dynamoe::<unnamed>::fused_unpermute_dequant_vector_kernel(const __half *, const int *, const f…
+      0.1           66,624          8   8,328.0   8,432.0     7,712     8,512        265.4  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::NormTwoOps…
+      0.0           19,872          6   3,312.0   3,312.0     3,296     3,328         17.5  void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, at::detail::…
+      0.0           15,201          3   5,067.0   5,088.0     5,024     5,089         37.2  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapp…
+      0.0           14,432          2   7,216.0   7,216.0     5,856     8,576      1,923.3  void at::native::reduce_kernel<(int)128, (int)4, at::native::ReduceOp<float, at::native::MeanOps<fl…
+      0.0            9,920          1   9,920.0   9,920.0     9,920     9,920          0.0  void at::native::sbtopk::gatherTopK<float, unsigned int, (int)2, (bool)0>(at::cuda::detail::TensorI…
+      0.0            9,376          1   9,376.0   9,376.0     9,376     9,376          0.0  void at::native::bitonicSortKVInPlace<(int)2, (int)-1, (int)16, (int)16, float, long, at::native::G…
+      0.0            9,056          1   9,056.0   9,056.0     9,056     9,056          0.0  void at::native::<unnamed>::distribution_elementwise_grid_stride_kernel<float, (int)4, void at::nat…
+      0.0            5,984          1   5,984.0   5,984.0     5,984     5,984          0.0  void mini_dynamoe::<unnamed>::fused_quant_permute_reg_cached_kernel<(int)1>(const __half *, const i…
+      0.0            4,992          1   4,992.0   4,992.0     4,992     4,992          0.0  void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::native::<unnamed>::OpaqueType<…
+      0.0            4,992          1   4,992.0   4,992.0     4,992     4,992          0.0  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrappe…
+      0.0            4,608          1   4,608.0   4,608.0     4,608     4,608          0.0  void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrappe…
+      0.0            3,137          1   3,137.0   3,137.0     3,137     3,137          0.0  void <unnamed>::softmax_warp_forward<float, float, float, (int)3, (bool)0, (bool)0>(T2 *, const T1 …
+
+[6/7] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count   Avg (ns)    Med (ns)   Min (ns)  Max (ns)   StdDev (ns)            Operation           
+ --------  ---------------  -----  -----------  ---------  --------  ---------  -----------  ------------------------------
+     96.1       26,740,157     18  1,485,564.3    1,456.0     1,312  9,020,330  3,413,780.2  [CUDA memcpy Host-to-Device]  
+      2.2          602,529    266      2,265.1    2,176.0     2,112      4,288        218.9  [CUDA memcpy Device-to-Host]  
+      1.2          342,884     21     16,327.8    4,256.0     2,752     61,473     21,239.9  [CUDA memcpy Device-to-Device]
+      0.5          132,256      1    132,256.0  132,256.0   132,256    132,256          0.0  [CUDA memset]                 
+
+[7/7] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)            Operation           
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------------------
+    276.909     18    15.384     0.001     0.000    92.275       35.384  [CUDA memcpy Host-to-Device]  
+    255.830      1   255.830   255.830   255.830   255.830        0.000  [CUDA memset]                 
+    220.414     21    10.496     1.049     0.033    46.137       16.856  [CUDA memcpy Device-to-Device]
+      0.015    266     0.000     0.000     0.000     0.008        0.001  [CUDA memcpy Device-to-Host]  
+
+Generated:
+    results/profiling/dualmoe_timeline.nsys-rep
+    results/profiling/dualmoe_timeline.sqlite
+
+================================================================================================
+DualMoE CUDA stream distribution
+(derived from CUPTI_ACTIVITY_KIND_KERNEL; streamId is the CUDA stream)
+================================================================================================
+ streamId  kernels    total(ms)    max(ms)  top kernel
+------------------------------------------------------------------------------------------------
+        7     4026       44.257      0.167  ampere_igemm_int8_128x128_ldg4_nn
+       13      306        3.169      0.019  ampere_fp16_s16816gemm_fp16_64x64_sliced1x2_ldg8_f2f_st...
+       16       48        0.569      0.028  ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_64x4_tn
+       14       42        0.563      0.035  ampere_fp16_s16816gemm_fp16_64x64_sliced1x2_ldg8_f2f_st...
+       15       36        0.545      0.035  void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8...
+       17       36        0.498      0.038  void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8...
+       18       48        0.490      0.022  ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_32x6_tn
+       19       36        0.487      0.039  void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8...
+       20       42        0.463      0.025  ampere_s16816gemm_fp16_128x64_ldg8_stages_32x6_tn
+       21       18        0.229      0.023  void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8...
+
+NVTX ranges: PyTorch_Eager_MoE / Cpp_SingleStream_MoE / Mini_DynaMoE_MultiStream_CUDA

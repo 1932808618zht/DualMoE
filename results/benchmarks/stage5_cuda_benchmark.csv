@@ -1,0 +1,5 @@
+stage,pytorch_ms,triton_ms,cuda_ms,cuda_speedup_vs_pytorch,cuda_speedup_vs_triton,eager_bw_gbs,triton_bw_gbs,cuda_bw_gbs
+router_schedule,60.828830,,0.227625,267.2327,,0.00,,0.00
+quant_permute,0.460442,0.079268,0.026440,17.4148,2.9981,22.86,132.77,398.06
+dequant_unpermute,0.225597,0.086190,0.033362,6.7621,2.5835,110.57,289.41,747.70
+end_to_end_moe,15.532083,11.738778,0.924365,16.8030,12.6993,0.00,,0.00

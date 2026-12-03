@@ -1,0 +1,115 @@
+DualMoE A100 (sm_80) SASS Instruction Summary
+Binary: python/mini_dynamoe/_C.cpython-312-x86_64-linux-gnu.so
+==============================================================================
+
+Kernel: Function : _ZN12mini_dynamoe53_GLOBAL__N__f25ecb20_20_fused_router_scan_cu_ac73a97818router_topk_kernelEPKvbiiiPiPf
+  Total SASS instructions: 544
+  Key instruction counts:
+    SHFL.BFLY       : 20
+    LDG.E           : 2
+    STG.E           : 30
+    FFMA            : 26
+    FADD            : 40
+    FMUL            : 32
+    HADD2           : 1
+    HFMA2           : 2
+    MUFU.EX2        : 1
+    MUFU.RCP        : 7
+  Top 12 exact opcodes:
+    IMAD.MOV.U32            : 57
+    BRA                     : 49
+    IADD3                   : 45
+    FADD                    : 35
+    FMUL                    : 32
+    LOP3.LUT                : 31
+    STG.E                   : 30
+    FFMA                    : 21
+    SHFL.BFLY               : 20
+    ISETP.GE.AND            : 14
+    ISETP.NE.AND            : 14
+    LDL.128                 : 14
+
+Kernel: Function : _ZN12mini_dynamoe55_GLOBAL__N__df0fa757_22_fused_quant_permute_cu_50d1db7437fused_quant_permute_reg_cached_kernelILi1EEEvPK6__halfPKiPKhPS2_PaPfii
+  Total SASS instructions: 616
+  Key instruction counts:
+    SHFL.BFLY       : 5
+    LDG.E.128       : 1
+    STG.E.128       : 5
+    STG.E.64        : 5
+    LDG.E           : 16
+    STG.E           : 15
+    FFMA            : 52
+    FADD            : 2
+    FMUL            : 1
+    F2I             : 8
+    HADD2           : 16
+    MUFU.RCP        : 9
+    BAR.SYNC        : 3
+  Top 12 exact opcodes:
+    BRA                     : 60
+    FFMA                    : 49
+    FMNMX                   : 43
+    IMAD.MOV.U32            : 38
+    IADD3                   : 34
+    ISETP.NE.AND            : 28
+    IMAD                    : 26
+    LOP3.LUT                : 21
+    LEA                     : 17
+    LEA.HI.X                : 16
+    HADD2.F32               : 16
+    IMNMX                   : 16
+
+Kernel: Function : _ZN12mini_dynamoe55_GLOBAL__N__df0fa757_22_fused_quant_permute_cu_50d1db7437fused_quant_permute_reg_cached_kernelILi2EEEvPK6__halfPKiPKhPS2_PaPfii
+  Total SASS instructions: 816
+  Key instruction counts:
+    SHFL.BFLY       : 5
+    LDG.E.128       : 2
+    STG.E.128       : 15
+    LDG.E           : 17
+    STG.E           : 20
+    FFMA            : 92
+    FADD            : 2
+    FMUL            : 1
+    F2I             : 16
+    HADD2           : 32
+    MUFU.RCP        : 17
+    BAR.SYNC        : 3
+  Top 12 exact opcodes:
+    FFMA                    : 89
+    BRA                     : 68
+    FMNMX                   : 51
+    HADD2.F32               : 32
+    IMNMX                   : 32
+    IMAD.MOV.U32            : 31
+    ISETP.NE.AND            : 28
+    IMAD                    : 22
+    IMAD.U32                : 21
+    IADD3                   : 20
+    LOP3.LUT                : 19
+    UIADD3                  : 19
+
+Kernel: Function : _ZN12mini_dynamoe59_GLOBAL__N__234783da_26_fused_unpermute_dequant_cu_2c7b840237fused_unpermute_dequant_vector_kernelEPK6__halfPKiPKfS7_S5_S7_S5_PKhPS1_ii
+  Total SASS instructions: 184
+  Key instruction counts:
+    LDG.E.128       : 5
+    STG.E.128       : 1
+    LDG.E           : 10
+    STG.E           : 1
+    FFMA            : 8
+    FMUL            : 16
+    I2F             : 8
+    HADD2           : 16
+    HFMA2           : 2
+  Top 12 exact opcodes:
+    FMUL                    : 16
+    HADD2.F32               : 16
+    NOP                     : 15
+    F2FP.PACK_AB            : 12
+    I2F                     : 8
+    FFMA                    : 8
+    ULDC.64                 : 7
+    UIADD3                  : 7
+    BRA                     : 6
+    CS2R                    : 6
+    IMAD.U32                : 6
+    MOV                     : 5
